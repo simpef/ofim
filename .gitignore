@@ -1,0 +1,17 @@
+# Publica só o site. Provas, planilha, scripts e anotações ficam fora.
+/*
+!/.gitignore
+!/index.html
+!/styles.css
+!/app.js
+!/data.js
+!/assets/
+/assets/pranchas/
+/assets/medalhas/
+/assets/selo-envelope.png
+/assets/festao.png
+/assets/envelope-textura.webp
+/assets/cartao-*.png
+/assets/cartao-natalino.*
+/assets/hero-ceu.png
+/assets/*-*.webp.bak

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notas da turma · 3º Informática</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Minhas notas · 3º Informática">
+  <meta property="og:description" content="Consulte seu desempenho e abra seu cartão de formatura.">
+  <meta property="og:image" content="assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-tag">3º Informática, 3º trimestre de 2026</p>
+        <h1>Minhas notas</h1>
+        <p class="hero-lead">Encontre seu nome e confira cada disciplina.</p>
+      </div>
+      <img class="hero-art" src="assets/natal-mascotes.png" alt="Mascotes da turma com gorros de Natal em volta de computadores">
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="homeView">
+      <section class="panel picker" aria-labelledby="pickerTitle">
+        <h2 id="pickerTitle">Encontre seu nome</h2>
+        <input id="studentSearch" type="search" placeholder="Digite seu nome e toque nele para abrir" autocomplete="off" aria-controls="studentList" aria-describedby="searchHint">
+        <p id="searchHint" class="muted small search-hint">Digite pelo menos 2 letras. Aperte Enter para abrir o primeiro nome.</p>
+        <ul id="studentList" class="name-list" aria-label="Alunos da turma"></ul>
+        <p id="noMatch" class="muted" hidden><img src="assets/mascote-busca.png" alt="Mascote procurando um nome" width="96" height="96" loading="lazy"><span>Nenhum nome encontrado. Confira a grafia ou apague a busca.</span></p>
+      </section>
+
+      <section class="ranking-panel" aria-labelledby="rankTitle">
+        <h2 id="rankTitle">Ranking natalino</h2>
+        <p class="muted">Os sete maiores totais da turma somando as sete disciplinas.</p>
+        <div id="podium" class="podium"></div>
+        <ol id="rankList" class="rank-list" start="4"></ol>
+      </section>
+    </div>
+
+    <section id="dashboard" hidden>
+      <button id="backHome" class="back-button" type="button">Voltar para a turma</button>
+      <div class="panel summary">
+        <div class="summary-head">
+          <div>
+            <p class="summary-tag">Boletim do 3º trimestre</p>
+            <h2 id="studentName"></h2>
+          </div>
+          <div class="summary-status"><img id="summaryMascot" class="summary-mascot" src="assets/mascote-aprovado.png" alt="Mascote comemorando a aprovação" loading="lazy"><span id="overallBadge" class="badge"></span></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Total de pontos</dt><dd id="statTotal"></dd></div>
+          <div><dt>Aproveitamento</dt><dd id="statPct"></dd></div>
+          <div><dt>Disciplinas aprovadas</dt><dd id="statOk"></dd></div>
+        </dl>
+      </div>
+
+      <div id="cards" class="cards"></div>
+
+      <section class="gift" aria-label="Cartão do professor">
+        <button id="envelope" class="envelope" type="button" aria-expanded="false" aria-controls="cardReveal">
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true">✶</span>
+          <span class="envelope-label">Abrir meu cartão</span>
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="cardDialog" class="card-dialog" aria-label="Cartão do professor">
+    <button id="closeCard" class="close-card" type="button">Fechar cartão <span aria-hidden="true">✕</span></button>
+    <div class="stage">
+      <div class="env" aria-hidden="true">
+        <span class="env-back"></span>
+        <span class="env-flap"></span>
+      </div>
+      <figure id="cardReveal" class="card-reveal">
+        <img id="cardArt" src="assets/cartao-vermelho.webp" alt="Cartão natalino de formatura">
+        <figcaption class="card-message"><p id="cardMessage"></p><p class="card-sign">Prof. Danilo H. Ladeia</p></figcaption>
+      </figure>
+      <div class="env env-top" aria-hidden="true">
+        <span class="env-front"></span>
+        <span class="env-seal">✶</span>
+      </div>
+      <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+    </div>
+  </dialog>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
